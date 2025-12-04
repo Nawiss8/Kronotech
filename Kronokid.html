@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChronoTech - Gestion du Temps Ludique pour Tous</title>
+    <meta name="description" content="ChronoKids rend la gestion du temps amusante avec des solutions colorées et interactives. Optimisez votre journée en vous amusant !">
+    <meta name="keywords" content="gestion du temps, ludique, productivité amusante, enfants, familles, organisation">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#4f46e5",
+                        secondary: "#8b5cf6",
+                        accent: "#f59e0b",
+                        pastelBlue: "#93c5fd",
+                        pastelPink: "#f9a8d4",
+                        pastelGreen: "#86efac"
+                    },
+                    fontFamily: {
+                        'sans': ['Comic Neue', 'Arial Rounded MT Bold', 'system-ui', 'sans-serif']
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 2s infinite',
+                        'pulse-slow': 'pulse 3s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #4f46e5 0%, #8b5cf6 100%);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .bubble {
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        }
+        
+        .sticker {
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+        }
+        
+        .rainbow-text {
+            background: linear-gradient(90deg, #4f46e5, #8b5cf6, #f59e0b, #10b981);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-blue-50 to-purple-50 font-sans">
+    <!-- Confetti décoratif -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="confetti" style="top:10%; left:5%; background:#4f46e5;"></div>
+        <div class="confetti" style="top:20%; left:15%; background:#f59e0b;"></div>
+        <div class="confetti" style="top:30%; left:85%; background:#8b5cf6;"></div>
+        <div class="confetti" style="top:40%; left:70%; background:#10b981;"></div>
+        <div class="confetti" style="top:60%; left:10%; background:#f9a8d4;"></div>
+        <div class="confetti" style="top:80%; left:90%; background:#93c5fd;"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white/90 backdrop-blur-sm shadow-lg sticky top-0 z-50 border-b-4 border-pastelPink">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center animate-pulse-slow sticker">
+                        <i class="fas fa-clock text-white text-lg"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-gray-800 rainbow-text">KronoKid</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#accueil" class="text-gray-600 hover:text-primary transition-colors font-bold hover:scale-110 transform transition duration-200">Accueil</a>
+                    <a href="#solutions" class="text-gray-600 hover:text-secondary transition-colors font-bold hover:scale-110 transform transition duration-200">Solutions</a>
+                    <a href="#fonctionnalites" class="text-gray-600 hover:text-accent transition-colors font-bold hover:scale-110 transform transition duration-200">Fonctionnalités</a>
+                    <a href="#tarifs" class="text-gray-600 hover:text-pastelGreen transition-colors font-bold hover:scale-110 transform transition duration-200">Tarifs</a>
+                    <a href="#contact" class="text-gray-600 hover:text-pastelPink transition-colors font-bold hover:scale-110 transform transition duration-200">Contact</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button class="hidden md:block bg-gradient-to-r from-primary to-secondary text-white px-6 py-3 rounded-full hover:scale-105 transform transition duration-200 font-bold shadow-lg hover:shadow-xl">
+                        <i class="fas fa-play-circle mr-2"></i>Essai Gratuit
+                    </button>
+                    <button class="md:hidden text-gray-600">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero-gradient text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 bubble w-32 h-32 bg-white"></div>
+            <div class="absolute bottom-10 right-10 bubble w-40 h-40 bg-white"></div>
+            <div class="absolute top-1/2 left-1/3 bubble w-24 h-24 bg-white"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 py-20 relative">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="inline-block mb-6">
+                    <div class="bg-white/20 backdrop-blur-sm rounded-full px-6 py-2 inline-block mb-4">
+                        <span class="font-bold">✨ Nouveau ! Amusez-vous en organisant votre temps ✨</span>
+                    </div>
+                </div>
+                
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                    Le Temps, c'est <span class="text-accent">Amusant</span> avec 
+                    <span class="block mt-2">ChronoKids !</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl mb-8 text-blue-100">
+                    Transformez votre routine quotidienne en aventure avec nos solutions colorées et interactives
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center animate-float">
+                    <button class="bg-accent text-gray-900 px-8 py-4 rounded-full font-bold hover:bg-yellow-500 transition-colors text-lg shadow-2xl hover:scale-105 transform transition duration-300">
+                        <i class="fas fa-rocket mr-2"></i>Décollage Gratuit !
+                    </button>
+                    <button class="bg-white/20 backdrop-blur-sm text-white px-8 py-4 rounded-full font-bold hover:bg-white/30 transition-colors text-lg shadow-lg hover:scale-105 transform transition duration-300">
+                        <i class="fas fa-play mr-2"></i>Voir la Magie
+                    </button>
+                </div>
+                
+                <div class="mt-12">
+                    <div class="flex justify-center space-x-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold">🎮</div>
+                            <div class="font-bold">Interface Ludique</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold">🌈</div>
+                            <div class="font-bold">Couleurs Joyeuses</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold">⭐</div>
+                            <div class="font-bold">Récompenses Fun</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section id="solutions" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    Nos <span class="rainbow-text">Aventures Temporelles</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Découvrez comment ChronoKids rend la gestion du temps excitante !
+                </p>
+                <div class="mt-4">
+                    <div class="inline-block bg-pastelBlue rounded-full px-4 py-1">
+                        <span class="text-gray-700">Parfait pour les enfants et les familles</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Solution 1 -->
+                <div class="bg-gradient-to-b from-blue-50 to-white rounded-3xl p-8 feature-card shadow-2xl border-4 border-pastelBlue">
+                    <div class="w-20 h-20 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full flex items-center justify-center mb-6 animate-bounce-slow mx-auto sticker">
+                        <i class="fas fa-chart-pie text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">Analyse Amusante</h3>
+                    <p class="text-gray-600 mb-4 text-center">
+                        Notre système analyse vos habitudes de manière ludique et identifie comment rendre votre temps plus fun.
+                    </p>
+                    <ul class="text-gray-600 space-y-3">
+                        <li class="flex items-center">
+                            <div class="w-8 h-8 bg-pastelBlue rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-blue-600"></i>
+                            </div>
+                            <span>Rapports colorés et illustrés</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-8 h-8 bg-pastelBlue rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-blue-600"></i>
+                            </div>
+                            <span>Suggestions créatives</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-8 h-8 bg-pastelBlue rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-blue-600"></i>
+                            </div>
+                            <span>Alertes rigolotes</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Solution 2 -->
+                <div class="bg-gradient-to-b from-purple-50 to-white rounded-3xl p-8 feature-card shadow-2xl border-4 border-purple-200">
+                    <div class="w-20 h-20 bg-gradient-to-r from-purple-400 to-purple-600 rounded-full flex items-center justify-center mb-6 animate-bounce-slow mx-auto sticker">
+                        <i class="fas fa-tasks text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">Planning Créatif</h3>
+                    <p class="text-gray-600 mb-4 text-center">
+                        Organisez votre temps comme un jeu avec des plannings interactifs et colorés.
+                    </p>
+                    <ul class="text-gray-600 space-y-3">
+                        <li class="flex items-center">
+                            <div class="w-8 h-8 bg-purple-200 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-purple-600"></i>
+                            </div>
+                            <span>Planning interactif</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-8 h-8 bg-purple-200 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-purple-600"></i>
+                            </div>
+                            <span>Gestion des priorités fun</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-8 h-8 bg-purple-200 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-purple-600"></i>
+                            </div>
+                            <span>Synchronisation magique</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Solution 3 -->
+                <div class="bg-gradient-to-b from-yellow-50 to-white rounded-3xl p-8 feature-card shadow-2xl border-4 border-yellow-200">
+                    <div class="w-20 h-20 bg-gradient-to-r from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center mb-6 animate-bounce-slow mx-auto sticker">
+                        <i class="fas fa-robot text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">Assistant Joyeux</h3>
+                    <p class="text-gray-600 mb-4 text-center">
+                        Notre assistant vous aide à rester concentré avec des rappels amusants et encourageants.
+                    </p>
+                    <ul class="text-gray-600 space-y-3">
+                        <li class="flex items-center">
+                            <div class="w-8 h-8 bg-yellow-200 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-yellow-600"></i>
+                            </div>
+                            <span>Rappels rigolos</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-8 h-8 bg-yellow-200 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-yellow-600"></i>
+                            </div>
+                            <span>Blocage de distractions</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-8 h-8 bg-yellow-200 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-yellow-600"></i>
+                            </div>
+                            <span>Conseils encourageants</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="fonctionnalites" class="py-20 bg-gradient-to-b from-pink-50 to-purple-50">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">
+                        Des <span class="rainbow-text">Super Pouvoirs</span> pour votre Temps
+                    </h2>
+                    <p class="text-lg text-gray-600 mb-8">
+                        ChronoKids s'adapte à votre rythme et transforme vos journées en aventures passionnantes.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4 bg-white/70 backdrop-blur-sm p-4 rounded-2xl shadow-lg hover:scale-105 transform transition duration-300">
+                            <div class="w-14 h-14 bg-gradient-to-r from-green-400 to-green-600 rounded-full flex items-center justify-center flex-shrink-0 animate-pulse">
+                                <i class="fas fa-bolt text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Prêt en 5 minutes</h3>
+                                <p class="text-gray-600">Configuration rapide et intuitive, comme un jeu d'enfant !</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 bg-white/70 backdrop-blur-sm p-4 rounded-2xl shadow-lg hover:scale-105 transform transition duration-300">
+                            <div class="w-14 h-14 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full flex items-center justify-center flex-shrink-0 animate-pulse">
+                                <i class="fas fa-shield-alt text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Château Fort Sécurisé</h3>
+                                <p class="text-gray-600">Vos données sont protégées comme un trésor dans un château fort.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 bg-white/70 backdrop-blur-sm p-4 rounded-2xl shadow-lg hover:scale-105 transform transition duration-300">
+                            <div class="w-14 h-14 bg-gradient-to-r from-purple-400 to-purple-600 rounded-full flex items-center justify-center flex-shrink-0 animate-pulse">
+                                <i class="fas fa-sync text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Mises à jour Magiques</h3>
+                                <p class="text-gray-600">De nouvelles surprises et fonctionnalités ajoutées régulièrement.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="relative z-10">
+                        <img 
+                            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                            alt="Enfant heureux avec une organisation colorée" 
+                            class="rounded-3xl shadow-2xl border-8 border-white"
+                            loading="lazy"
+                        >
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 bg-gradient-to-r from-accent to-yellow-400 p-6 rounded-2xl shadow-2xl animate-float">
+                        <div class="flex items-center space-x-4">
+                            <div class="text-3xl">🎉</div>
+                            <div>
+                                <div class="text-white font-bold text-lg">+2.5h de Fun/jour</div>
+                                <div class="text-white/80 text-sm">en moyenne avec ChronoKids</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute -top-6 -left-6 bg-gradient-to-r from-pastelPink to-pink-400 p-5 rounded-2xl shadow-2xl animate-bounce-slow">
+                        <div class="text-center">
+                            <div class="text-2xl">⭐</div>
+                            <div class="text-white font-bold">Étoiles de Récompense</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="tarifs" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    Des <span class="rainbow-text">Formules Magiques</span> pour Tous
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Choisissez l'aventure qui vous correspond le mieux
+                </p>
+                <div class="mt-4 inline-block bg-pastelGreen rounded-full px-4 py-2">
+                    <span class="text-gray-700 font-bold">30 jours d'essai gratuit sur toutes les formules !</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Plan Starter -->
+                <div class="bg-gradient-to-b from-blue-50 to-white rounded-3xl p-8 border-4 border-blue-200 hover:scale-105 transform transition duration-300">
+                    <div class="text-center mb-6">
+                        <div class="text-4xl mb-2">🐣</div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Petit Poussin</h3>
+                    </div>
+                    <div class="text-center mb-6">
+                        <span class="text-5xl font-bold text-gray-800">Gratuit</span>
+                        <span class="text-gray-600 block">pour toujours</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <div class="w-8 h-8 bg-blue-200 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-blue-600"></i>
+                            </div>
+                            <span>Gestion du temps basique</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-8 h-8 bg-blue-200 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-blue-600"></i>
+                            </div>
+                            <span>Rapports hebdomadaires</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-8 h-8 bg-blue-200 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-blue-600"></i>
+                            </div>
+                            <span>Support par email</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-gradient-to-r from-blue-400 to-blue-600 text-white py-4 rounded-full font-bold hover:shadow-xl transition-shadow">
+                        C'est Parti !
+                    </button>
+                </div>
+
+                <!-- Plan Pro -->
+                <div class="bg-gradient-to-b from-purple-500 to-purple-700 text-white rounded-3xl p-8 border-4 border-purple-300 relative transform scale-105 hover:scale-110 transition duration-300 shadow-2xl">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-gradient-to-r from-accent to-yellow-400 text-gray-900 px-6 py-2 rounded-full font-bold shadow-lg">
+                            <i class="fas fa-crown mr-2"></i>Préférée
+                        </span>
+                    </div>
+                    <div class="text-center mb-6">
+                        <div class="text-4xl mb-2">🚀</div>
+                        <h3 class="text-2xl font-bold mb-2">Super Héros</h3>
+                    </div>
+                    <div class="text-center mb-6">
+                        <span class="text-5xl font-bold">19€</span>
+                        <span class="text-purple-200 block">par mois</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <div class="w-8 h-8 bg-white/30 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span>Tout le Petit Poussin</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-8 h-8 bg-white/30 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span>Analyse avancée</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-8 h-8 bg-white/30 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span>Planning automatique</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-8 h-8 bg-white/30 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span>Support prioritaire</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-gradient-to-r from-accent to-yellow-400 text-gray-900 py-4 rounded-full font-bold hover:shadow-xl transition-shadow">
+                        <i class="fas fa-magic mr-2"></i>Essai Gratuit 30j
+                    </button>
+                </div>
+
+                <!-- Plan Enterprise -->
+                <div class="bg-gradient-to-b from-green-50 to-white rounded-3xl p-8 border-4 border-green-200 hover:scale-105 transform transition duration-300">
+                    <div class="text-center mb-6">
+                        <div class="text-4xl mb-2">👑</div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Famille Royale</h3>
+                    </div>
+                    <div class="text-center mb-6">
+                        <span class="text-5xl font-bold text-gray-800">49€</span>
+                        <span class="text-gray-600 block">par mois</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <div class="w-8 h-8 bg-green-200 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <span>Tout le Super Héros</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-8 h-8 bg-green-200 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <span>Gestion d'équipe familiale</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-8 h-8 bg-green-200 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <span>Intégrations complètes</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-8 h-8 bg-green-200 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <span>Support dédié 24/7</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-gradient-to-r from-green-400 to-green-600 text-white py-4 rounded-full font-bold hover:shadow-xl transition-shadow">
+                        <i class="fas fa-users mr-2"></i>Contacter l'équipe
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gradient-to-r from-primary to-secondary text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Prêt pour l'Aventure ?</h2>
+                    <p class="text-xl text-blue-100 mb-8">
+                        Rejoignez des milliers de familles qui ont déjà transformé leur routine quotidienne en jeu amusant.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4 bg-white/10 backdrop-blur-sm p-4 rounded-2xl">
+                            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-phone text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Téléphone Magique</h3>
+                                <p class="text-blue-100">+33 1 23 45 67 89</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4 bg-white/10 backdrop-blur-sm p-4 rounded-2xl">
+                            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-envelope text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Message Mystère</h3>
+                                <p class="text-blue-100">contact@chronokids.fr</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4 bg-white/10 backdrop-blur-sm p-4 rounded-2xl">
+                            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Château ChronoKids</h3>
+                                <p class="text-blue-100">123 Avenue du Temps Joyeux, 75001 Paris</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 border-4 border-white/20">
+                    <h3 class="text-2xl font-bold mb-6">Envoyez-nous un message magique</h3>
+                    <form class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-blue-100 mb-2 font-bold">Prénom</label>
+                                <input type="text" class="w-full bg-white/20 border-2 border-white/30 rounded-xl px-4 py-3 text-white placeholder-blue-200 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/50">
+                            </div>
+                            <div>
+                                <label class="block text-blue-100 mb-2 font-bold">Nom</label>
+                                <input type="text" class="w-full bg-white/20 border-2 border-white/30 rounded-xl px-4 py-3 text-white placeholder-blue-200 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/50">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-blue-100 mb-2 font-bold">Email</label>
+                            <input type="email" class="w-full bg-white/20 border-2 border-white/30 rounded-xl px-4 py-3 text-white placeholder-blue-200 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/50">
+                        </div>
+                        <div>
+                            <label class="block text-blue-100 mb-2 font-bold">Message</label>
+                            <textarea rows="4" class="w-full bg-white/20 border-2 border-white/30 rounded-xl px-4 py-3 text-white placeholder-blue-200 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/50"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-accent to-yellow-400 text-gray-900 py-4 rounded-xl font-bold hover:shadow-xl transition-shadow text-lg">
+                            <i class="fas fa-paper-plane mr-2"></i>Envoyer le Sortilège
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-gray-800 to-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center animate-pulse">
+                            <i class="fas fa-clock text-white text-lg"></i>
+                        </div>
+                        <span class="text-2xl font-bold rainbow-text">ChronoKids</span>
+                    </div>
+                    <p class="text-gray-400">
+                        Transformez votre temps en aventure amusante avec nos solutions ludiques et colorées.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4 text-lg">Aventures</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-pastelPink transition-colors flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Fonctionnalités Magiques</a></li>
+                        <li><a href="#" class="hover:text-pastelBlue transition-colors flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Formules Enchantées</a></li>
+                        <li><a href="#" class="hover:text-pastelGreen transition-colors flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Intégrations</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Applications</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4 text-lg">Royaume</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-pastelPink transition-colors flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Notre Histoire</a></li>
+                        <li><a href="#" class="hover:text-pastelBlue transition-colors flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Carrières Enchantées</a></li>
+                        <li><a href="#" class="hover:text-pastelGreen transition-colors flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Blog Magique</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Presse</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4 text-lg">Support Magique</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-pastelPink transition-colors flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Centre d'Aide</a></li>
+                        <li><a href="#" class="hover:text-pastelBlue transition-colors flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Contact du Sorcier</a></li>
+                        <li><a href="#" class="hover:text-pastelGreen transition-colors flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Statut du Royaume</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Charte Magique</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">
+                    © 2024 ChronoKids. Tous droits réservés. Made with ❤️ and ✨
+                </p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-pastelPink transition-colors text-2xl hover:scale-125 transform transition duration-200">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-pastelBlue transition-colors text-2xl hover:scale-125 transform transition duration-200">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-pastelGreen transition-colors text-2xl hover:scale-125 transform transition duration-200">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-accent transition-colors text-2xl hover:scale-125 transform transition duration-200">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Animation de succès
+            const button = this.querySelector('button');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Envoi en cours...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                button.innerHTML = '<i class="fas fa-check mr-2"></i>Message envoyé !';
+                button.classList.remove('from-accent', 'to-yellow-400');
+                button.classList.add('from-green-400', 'to-green-600');
+                
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.classList.remove('from-green-400', 'to-green-600');
+                    button.classList.add('from-accent', 'to-yellow-400');
+                    button.disabled = false;
+                    this.reset();
+                    
+                    // Confetti animation
+                    for (let i = 0; i < 20; i++) {
+                        createConfetti();
+                    }
+                }, 2000);
+            }, 1500);
+        });
+
+        // Création de confetti
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.top = '-10px';
+            confetti.style.backgroundColor = ['#4f46e5', '#8b5cf6', '#f59e0b', '#10b981', '#f9a8d4'][Math.floor(Math.random() * 5)];
+            confetti.style.width = Math.random() * 10 + 5 + 'px';
+            confetti.style.height = confetti.style.width;
+            document.body.appendChild(confetti);
+            
+            // Animation
+            confetti.animate([
+                { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], {
+                duration: Math.random() * 2000 + 1000,
+                easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+            });
+            
+            // Suppression après animation
+            setTimeout(() => confetti.remove(), 3000);
+        }
+
+        // Boutons d'essai gratuit
+        document.querySelectorAll('button').forEach(button => {
+            if (button.textContent.includes('Essai Gratuit') || button.textContent.includes('C\'est Parti')) {
+                button.addEventListener('click', function() {
+                    // Animation joyeuse
+                    this.classList.add('animate-pulse');
+                    setTimeout(() => {
+                        this.classList.remove('animate-pulse');
+                        alert('🎉 Super ! Redirection vers la page d\'inscription pour l\'aventure ChronoKids ! 🚀');
+                    }, 500);
+                });
+            }
+        });
+
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-float');
+                }
+            });
+        }, observerOptions);
+
+        // Observer les cartes
+        document.querySelectorAll('.feature-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
